@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日々の買い物記録</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>買い物記録</h1>
+            <p>日々の支出をスマートに管理</p>
+        </header>
+
+        <main>
+            <!-- 支出入力フォーム -->
+            <section class="card form-section">
+                <h2>支出を追加</h2>
+                <form id="expense-form">
+                    <div class="form-group date-group">
+                        <label for="expense-date">日付 <span class="required">*</span></label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+
+                    <div id="items-container" class="items-container">
+                        <!-- JavaScriptで内訳（明細）行が動的に追加されます -->
+                    </div>
+
+                    <button type="button" id="btn-add-item" class="btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        内訳を追加
+                    </button>
+
+                    <div class="total-section">
+                        <span>合計金額</span>
+                        <span id="total-amount-display" class="total-amount">¥0</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary">記録する</button>
+                </form>
+            </section>
+
+            <!-- ダッシュボード（月別集計） -->
+            <section class="card dashboard-section">
+                <div class="dashboard-header">
+                    <h2>月別集計</h2>
+                    <select id="month-selector" class="month-selector">
+                        <option value="">月を選択...</option>
+                    </select>
+                </div>
+                
+                <div class="dashboard-summary">
+                    <span class="summary-label">支出合計:</span>
+                    <span class="summary-total" id="dashboard-total">¥0</span>
+                </div>
+
+                <div class="category-breakdown">
+                    <h3>カテゴリ別内訳</h3>
+                    <div id="category-breakdown-list" class="category-breakdown-list">
+                        <!-- JSで追加 -->
+                    </div>
+                </div>
+
+                <div class="dashboard-actions" style="margin-top: 1.5rem;">
+                    <button type="button" id="btn-export-csv" class="btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 8px; vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        CSVでエクスポート (スプレッドシート用)
+                    </button>
+                </div>
+            </section>
+
+            <!-- 最近の支出リスト -->
+            <section class="card list-section">
+                <h2>最近の記録</h2>
+                <div class="expense-list" id="expense-list">
+                    <!-- JavaScriptで動的に追加されます -->
+                    <p class="empty-state">まだ記録がありません。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
